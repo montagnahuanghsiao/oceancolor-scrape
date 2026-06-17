@@ -1,0 +1,243 @@
+# ==========================================
+# 任務 1：SST (海表溫度)
+# ==========================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nasa-download-sst
+  namespace: dt
+spec:
+  # 若有需要，可以自行加回 parallelism 參數
+  template:
+    spec:
+      imagePullSecrets:
+      - name: dkreg
+      containers:
+      - name: downloader
+        image: dkreg.taroko:5000/py-etl:3.12
+        imagePullPolicy: Always
+        command: ["python3", "/opt/zfs/project/bin/nasa_dl.py"]
+        args:
+        - "--start"
+        - "2024-12-01"
+        - "--end"
+        - "2024-12-31"
+        - "--type"
+        - "SST"
+        env:
+        - name: NASA_COOKIE
+          valueFrom:
+            secretKeyRef:
+              name: nasa-auth
+              key: cookie
+        volumeMounts:
+        - name: storage
+          mountPath: /opt/zfs/project
+      volumes:
+      - name: storage
+        hostPath:
+          path: /opt/zfs/project
+      restartPolicy: Never
+
+---
+# ==========================================
+# 任務 2：CHL (葉綠素)
+# ==========================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nasa-download-chl
+  namespace: dt
+spec:
+  template:
+    spec:
+      imagePullSecrets:
+      - name: dkreg
+      containers:
+      - name: downloader
+        image: dkreg.taroko:5000/py-etl:3.12
+        imagePullPolicy: Always
+        command: ["python3", "/opt/zfs/project/bin/nasa_dl.py"]
+        args:
+        - "--start"
+        - "2024-12-01"
+        - "--end"
+        - "2024-12-31"
+        - "--type"
+        - "CHL"
+        env:
+        - name: NASA_COOKIE
+          valueFrom:
+            secretKeyRef:
+              name: nasa-auth
+              key: cookie
+        volumeMounts:
+        - name: storage
+          mountPath: /opt/zfs/project
+      volumes:
+      - name: storage
+        hostPath:
+          path: /opt/zfs/project
+      restartPolicy: Never
+
+---
+# ==========================================
+# 任務 3：POC
+# ==========================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nasa-download-poc
+  namespace: dt
+spec:
+  template:
+    spec:
+      imagePullSecrets:
+      - name: dkreg
+      containers:
+      - name: downloader
+        image: dkreg.taroko:5000/py-etl:3.12
+        imagePullPolicy: Always
+        command: ["python3", "/opt/zfs/project/bin/nasa_dl.py"]
+        args:
+        - "--start"
+        - "2024-12-01"
+        - "--end"
+        - "2024-12-31"
+        - "--type"
+        - "POC"
+        env:
+        - name: NASA_COOKIE
+          valueFrom:
+            secretKeyRef:
+              name: nasa-auth
+              key: cookie
+        volumeMounts:
+        - name: storage
+          mountPath: /opt/zfs/project
+      volumes:
+      - name: storage
+        hostPath:
+          path: /opt/zfs/project
+      restartPolicy: Never
+
+---
+# ==========================================
+# 任務 4：NFLH (標準化螢光線高度)
+# ==========================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nasa-download-nflh
+  namespace: dt
+spec:
+  template:
+    spec:
+      imagePullSecrets:
+      - name: dkreg
+      containers:
+      - name: downloader
+        image: dkreg.taroko:5000/py-etl:3.12
+        imagePullPolicy: Always
+        command: ["python3", "/opt/zfs/project/bin/nasa_dl.py"]
+        args:
+        - "--start"
+        - "2024-12-01"
+        - "--end"
+        - "2024-12-31"
+        - "--type"
+        - "NFLH"
+        env:
+        - name: NASA_COOKIE
+          valueFrom:
+            secretKeyRef:
+              name: nasa-auth
+              key: cookie
+        volumeMounts:
+        - name: storage
+          mountPath: /opt/zfs/project
+      volumes:
+      - name: storage
+        hostPath:
+          path: /opt/zfs/project
+      restartPolicy: Never
+---
+# ==========================================
+# 任務 5：SST4
+# ==========================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nasa-download-sst4
+  namespace: dt
+spec:
+  template:
+    spec:
+      imagePullSecrets:
+      - name: dkreg
+      containers:
+      - name: downloader
+        image: dkreg.taroko:5000/py-etl:3.12
+        imagePullPolicy: Always
+        command: ["python3", "/opt/zfs/project/bin/nasa_dl.py"]
+        args:
+        - "--start"
+        - "2024-12-01"
+        - "--end"
+        - "2024-12-31"
+        - "--type"
+        - "SST4"
+        env:
+        - name: NASA_COOKIE
+          valueFrom:
+            secretKeyRef:
+              name: nasa-auth
+              key: cookie
+        volumeMounts:
+        - name: storage
+          mountPath: /opt/zfs/project
+      volumes:
+      - name: storage
+        hostPath:
+          path: /opt/zfs/project
+      restartPolicy: Never
+---
+# ==========================================
+# 任務 6：NSST
+# ==========================================
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: nasa-download-nsst
+  namespace: dt
+spec:
+  template:
+    spec:
+      imagePullSecrets:
+      - name: dkreg
+      containers:
+      - name: downloader
+        image: dkreg.taroko:5000/py-etl:3.12
+        imagePullPolicy: Always
+        command: ["python3", "/opt/zfs/project/bin/nasa_dl.py"]
+        args:
+        - "--start"
+        - "2024-12-01"
+        - "--end"
+        - "2024-12-31"
+        - "--type"
+        - "NSST"
+        env:
+        - name: NASA_COOKIE
+          valueFrom:
+            secretKeyRef:
+              name: nasa-auth
+              key: cookie
+        volumeMounts:
+        - name: storage
+          mountPath: /opt/zfs/project
+      volumes:
+      - name: storage
+        hostPath:
+          path: /opt/zfs/project
+      restartPolicy: Never
